@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef, useEffect } from 'react';
 
 export default function SearchBar({
   placeholder = 'Search guides...',
@@ -6,49 +6,34 @@ export default function SearchBar({
   onSearch,
   value: controlledValue,
 }) {
-  const [internalValue, setInternalValue] = useState('');
-  const debounceRef = useRef(null);
+  // Keep local value responsive immediately with 0ms delay
+  const [localValue, setLocalValue] = useState(controlledValue !== undefined ? controlledValue : '');
   const inputRef = useRef(null);
 
-  // Support controlled and uncontrolled modes
-  const value = controlledValue !== undefined ? controlledValue : internalValue;
-
-  const debouncedOnChange = useCallback(
-    (val) => {
-      if (debounceRef.current) clearTimeout(debounceRef.current);
-      debounceRef.current = setTimeout(() => {
-        onChange?.(val);
-      }, 300);
-    },
-    [onChange]
-  );
-
+  // Sync when parent changes controlledValue externally (e.g. clicking popular pills or resetting filters)
   useEffect(() => {
-    return () => {
-      if (debounceRef.current) clearTimeout(debounceRef.current);
-    };
-  }, []);
+    if (controlledValue !== undefined && controlledValue !== localValue) {
+      setLocalValue(controlledValue);
+    }
+  }, [controlledValue]);
 
   function handleChange(e) {
     const val = e.target.value;
-    if (controlledValue === undefined) {
-      setInternalValue(val);
-    }
-    debouncedOnChange(val);
+    // 1. Immediately update text field so typing has zero lag
+    setLocalValue(val);
+    // 2. Immediately trigger filter search (client-side search across guides/symptoms takes < 1ms)
+    onChange?.(val);
   }
 
   function handleClear() {
-    if (controlledValue === undefined) {
-      setInternalValue('');
-    }
+    setLocalValue('');
     onChange?.('');
     inputRef.current?.focus();
   }
 
   function handleSubmit(e) {
     e.preventDefault();
-    if (debounceRef.current) clearTimeout(debounceRef.current);
-    onSearch?.(value);
+    onSearch?.(localValue);
   }
 
   return (
@@ -58,32 +43,31 @@ export default function SearchBar({
         position: 'absolute',
         width: '1px',
         height: '1px',
-        padding: 0,
+        padding: '0',
         margin: '-1px',
         overflow: 'hidden',
         clip: 'rect(0, 0, 0, 0)',
-        whiteSpace: 'nowrap',
-        borderWidth: 0,
+        border: '0'
       }}>
-        {placeholder}
+        Search
       </label>
       <input
-        id="search-input"
         ref={inputRef}
-        type="text"
-        className="search-bar-input"
+        id="search-input"
+        type="search"
+        className="search-input"
         placeholder={placeholder}
-        value={value}
+        value={localValue}
         onChange={handleChange}
         autoComplete="off"
-        aria-label={placeholder}
+        spellCheck="false"
       />
-      {value && (
+      {localValue && (
         <button
           type="button"
-          className="search-bar-clear"
+          className="search-clear-btn"
           onClick={handleClear}
-          aria-label="Clear search"
+          aria-label="Clear search query"
         >
           ✕
         </button>

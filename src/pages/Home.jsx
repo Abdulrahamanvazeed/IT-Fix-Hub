@@ -17,64 +17,77 @@ const POPULAR_SYMPTOMS = [
 
 const QUICK_DIAGNOSTICS = [
   {
-    id: 'wifi',
-    name: '🪟 Windows Reset',
+    id: 'win-diag',
+    os: 'windows',
+    name: 'Windows 11',
     type: 'terminal',
-    title: 'Command Prompt: Network Stack Reset',
+    title: 'Administrator: Windows Terminal / Command Prompt',
     data: {
+      os: 'windows',
+      defaultTab: 'terminal',
       command: 'ipconfig /flushdns && netsh winsock reset',
       output: 'Windows IP Configuration\n\nSuccessfully flushed the DNS Resolver Cache.\nSucessfully reset the Winsock Catalog.\nYou must restart the computer in order to complete the reset.'
     }
   },
   {
-    id: 'speed',
-    name: '⚡ System SFC',
+    id: 'mac-diag',
+    os: 'macos',
+    name: 'macOS Sonoma',
     type: 'terminal',
-    title: 'Command Prompt: System File Checker',
+    title: 'Terminal — zsh — 80×24 (macOS Sonoma)',
     data: {
-      command: 'sfc /scannow',
-      output: 'Beginning system scan. This process will take some time.\nBeginning verification phase of system scan.\nVerification 100% complete.\nWindows Resource Protection repaired corrupted system files.'
-    }
-  },
-  {
-    id: 'linux-grub',
-    name: '🐧 Linux GRUB',
-    type: 'terminal',
-    title: 'Linux Bash Terminal: GRUB Rebuild',
-    data: {
-      command: 'sudo update-grub && sudo systemctl restart NetworkManager',
-      output: 'Sourcing file `/etc/default/grub\'\nGenerating grub configuration file ...\nFound linux image: /boot/vmlinuz-6.8.0-generic\nFound Windows Boot Manager on /dev/nvme0n1p1@/EFI/Microsoft/Boot/bootmgfw.efi\ndone'
-    }
-  },
-  {
-    id: 'mac-dns',
-    name: '🍎 macOS DNS',
-    type: 'terminal',
-    title: 'macOS Zsh Terminal: DNS & Security',
-    data: {
+      os: 'macos',
+      defaultTab: 'terminal',
       command: 'sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder',
-      output: '[mDNSResponder] Flushed DNS cache.\nQuarantine attribute stripped successfully.'
+      output: '[mDNSResponder] Flushed DNS cache.\nQuarantine attribute stripped successfully.\nNetwork services operating normally.'
     }
   },
   {
-    id: 'dualboot-rtc',
-    name: '⚡ Dual Boot',
+    id: 'linux-diag',
+    os: 'linux',
+    name: 'Ubuntu Linux',
     type: 'terminal',
-    title: 'Dual Boot Terminal: RTC Local Time Sync',
+    title: 'bash — rahaman@ubuntu-desktop:~',
     data: {
+      os: 'linux',
+      defaultTab: 'terminal',
+      command: 'sudo systemctl restart NetworkManager && sudo update-grub',
+      output: 'Sourcing file `/etc/default/grub\'\nGenerating grub configuration file ...\nFound linux image: /boot/vmlinuz-6.8.0-generic\nFound Windows Boot Manager on /dev/nvme0n1p1\ndone\nNetworkManager.service restarted cleanly.'
+    }
+  },
+  {
+    id: 'android-diag',
+    os: 'android',
+    name: 'Android 14',
+    type: 'android-settings',
+    title: 'Android System & Network Diagnostic (One UI)',
+    data: {
+      os: 'android',
+      defaultTab: 'reset'
+    }
+  },
+  {
+    id: 'ios-diag',
+    os: 'ios',
+    name: 'iOS 18',
+    type: 'ios-settings',
+    title: 'iOS Settings: Transfer or Reset iPhone',
+    data: {
+      os: 'ios',
+      defaultTab: 'reset'
+    }
+  },
+  {
+    id: 'dualboot-diag',
+    os: 'dualboot',
+    name: 'Dual Boot',
+    type: 'grub-bootloader',
+    title: 'GNU GRUB version 2.06 — OS Selector & RTC Sync',
+    data: {
+      os: 'dualboot',
+      defaultTab: 'grub',
       command: 'timedatectl set-local-rtc 1 --adjust-system-clock',
       output: 'RTC in local TZ: yes\nWindows and Linux system clocks are now synchronized.'
-    }
-  },
-  {
-    id: 'taskmgr',
-    name: '📊 Task Monitor',
-    type: 'task-manager',
-    title: 'Task Manager: Process Monitor',
-    data: {
-      culprit: 'High Memory & Runaway Process',
-      cpu: '92.4%',
-      mem: '3,840 MB'
     }
   }
 ];
@@ -194,7 +207,8 @@ export default function Home() {
                       className={`workbench-tab ${activeDiag.id === diag.id ? 'active' : ''}`}
                       onClick={() => setActiveDiag(diag)}
                     >
-                      {diag.name}
+                      <OSIcon os={diag.os} size={15} />
+                      <span>{diag.name}</span>
                     </button>
                   ))}
                 </div>
@@ -202,6 +216,8 @@ export default function Home() {
                 {/* Interactive Simulated Window */}
                 <div className="workbench-screen">
                   <WindowsScreenshot 
+                    key={activeDiag.id}
+                    os={activeDiag.os}
                     type={activeDiag.type}
                     title={activeDiag.title}
                     data={activeDiag.data}
