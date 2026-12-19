@@ -4,9 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --port 5180 --open",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview --port 5180 --open"
   },
   "keywords": [],
   "author": "",

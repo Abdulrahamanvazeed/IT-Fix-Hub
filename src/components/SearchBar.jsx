@@ -55,7 +55,7 @@ export default function SearchBar({
         ref={inputRef}
         id="search-input"
         type="search"
-        className="search-input"
+        className="search-bar-input"
         placeholder={placeholder}
         value={localValue}
         onChange={handleChange}
@@ -65,7 +65,7 @@ export default function SearchBar({
       {localValue && (
         <button
           type="button"
-          className="search-clear-btn"
+          className="search-bar-clear"
           onClick={handleClear}
           aria-label="Clear search query"
         >

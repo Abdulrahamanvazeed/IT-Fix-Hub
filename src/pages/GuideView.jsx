@@ -81,7 +81,7 @@ export default function GuideView() {
       <section className="guide-steps-section" aria-labelledby="steps-heading">
         <h2 id="steps-heading">🔧 Step-by-Step Fix</h2>
         <p className="steps-intro">Follow these steps in order, from safest to most advanced. Stop once your problem is fixed.</p>
-        <StepList steps={guide.steps} />
+        <StepList steps={guide.steps} os={osId} />
       </section>
 
       {/* Why This Works */}
@@ -91,6 +91,31 @@ export default function GuideView() {
           <p>{guide.whyItWorks}</p>
         </div>
       </section>
+
+      {/* Official References (when provided) */}
+      {guide.references && guide.references.length > 0 && (
+        <section className="guide-references" aria-labelledby="references-heading">
+          <h2 id="references-heading">📚 Official References &amp; Tools</h2>
+          <div className="references-box">
+            <ul className="references-list">
+              {guide.references.map((ref, i) => (
+                <li key={i} className="reference-item">
+                  <a
+                    href={ref.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="reference-link"
+                  >
+                    <span>{ref.title}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  {ref.note && <p className="reference-note">{ref.note}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* Navigation */}
       <footer className="guide-footer">

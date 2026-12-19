@@ -8,7 +8,14 @@
       "category": "services-registry",
       "categoryName": "Services & Registry",
       "categoryIcon": "🔧",
-      "keywords": ["service", "services.msc", "service won't start", "service crashed", "service error", "sc command"],
+      "keywords": [
+        "service",
+        "services.msc",
+        "service won't start",
+        "service crashed",
+        "service error",
+        "sc command"
+      ],
       "causes": [
         "Service depends on another service that isn't running",
         "Service executable file is corrupted or missing",
@@ -70,7 +77,14 @@
       "category": "services-registry",
       "categoryName": "Services & Registry",
       "categoryIcon": "🔧",
-      "keywords": ["registry", "regedit", "registry editor", "registry fix", "registry backup", "HKEY"],
+      "keywords": [
+        "registry",
+        "regedit",
+        "registry editor",
+        "registry fix",
+        "registry backup",
+        "HKEY"
+      ],
       "causes": [
         "Settings app doesn't expose all Windows configuration options",
         "A previous program or malware changed registry values",
@@ -127,7 +141,15 @@
       "category": "services-registry",
       "categoryName": "Services & Registry",
       "categoryIcon": "🔧",
-      "keywords": ["group policy", "gpedit", "gpedit.msc", "policy", "GPO", "local policy", "windows policy"],
+      "keywords": [
+        "group policy",
+        "gpedit",
+        "gpedit.msc",
+        "policy",
+        "GPO",
+        "local policy",
+        "windows policy"
+      ],
       "causes": [
         "Need to configure automatic update behavior",
         "Want to disable features like Cortana or lock screen",
@@ -177,7 +199,15 @@
       "category": "drivers-hardware",
       "categoryName": "Drivers & Hardware",
       "categoryIcon": "🔌",
-      "keywords": ["blue screen", "BSOD", "driver crash", "driver update", "driver rollback", "stop code", "IRQL_NOT_LESS_OR_EQUAL"],
+      "keywords": [
+        "blue screen",
+        "BSOD",
+        "driver crash",
+        "driver update",
+        "driver rollback",
+        "stop code",
+        "IRQL_NOT_LESS_OR_EQUAL"
+      ],
       "causes": [
         "Windows Update installed an incompatible driver",
         "Manually installed wrong or corrupted driver",
@@ -235,7 +265,16 @@
       "category": "drivers-hardware",
       "categoryName": "Drivers & Hardware",
       "categoryIcon": "🔌",
-      "keywords": ["device manager", "unknown device", "error code", "yellow triangle", "code 10", "code 28", "code 43", "hardware ID"],
+      "keywords": [
+        "device manager",
+        "unknown device",
+        "error code",
+        "yellow triangle",
+        "code 10",
+        "code 28",
+        "code 43",
+        "hardware ID"
+      ],
       "causes": [
         "Driver not installed for a device (Code 28)",
         "Device failed to start due to driver issues (Code 10)",
@@ -291,7 +330,15 @@
       "category": "event-logs",
       "categoryName": "Event Logs & Diagnostics",
       "categoryIcon": "📋",
-      "keywords": ["event viewer", "event log", "eventvwr", "crash log", "error log", "event ID", "diagnostics"],
+      "keywords": [
+        "event viewer",
+        "event log",
+        "eventvwr",
+        "crash log",
+        "error log",
+        "event ID",
+        "diagnostics"
+      ],
       "causes": [
         "Need to investigate why an application crashed",
         "System crashed (BSOD) and need to find the cause",
@@ -353,7 +400,14 @@
       "category": "event-logs",
       "categoryName": "Event Logs & Diagnostics",
       "categoryIcon": "📋",
-      "keywords": ["reliability monitor", "stability", "crash history", "perfmon", "reliability", "failure pattern"],
+      "keywords": [
+        "reliability monitor",
+        "stability",
+        "crash history",
+        "perfmon",
+        "reliability",
+        "failure pattern"
+      ],
       "causes": [
         "Need to identify a pattern of recurring failures",
         "Computer became unstable after a specific change",
@@ -402,7 +456,16 @@
       "category": "disk-boot",
       "categoryName": "Disk & Boot Repair",
       "categoryIcon": "💿",
-      "keywords": ["won't boot", "won't start", "boot failure", "startup repair", "recovery", "bootrec", "black screen", "boot loop"],
+      "keywords": [
+        "won't boot",
+        "won't start",
+        "boot failure",
+        "startup repair",
+        "recovery",
+        "bootrec",
+        "black screen",
+        "boot loop"
+      ],
       "causes": [
         "Corrupted boot configuration data (BCD)",
         "Bad Windows Update or driver that prevents booting",
@@ -467,7 +530,15 @@
       "category": "disk-boot",
       "categoryName": "Disk & Boot Repair",
       "categoryIcon": "💿",
-      "keywords": ["chkdsk", "disk error", "disk repair", "bad sectors", "drive health", "SMART", "file system corruption"],
+      "keywords": [
+        "chkdsk",
+        "disk error",
+        "disk repair",
+        "bad sectors",
+        "drive health",
+        "SMART",
+        "file system corruption"
+      ],
       "causes": [
         "File system corruption from improper shutdown or power loss",
         "Bad sectors developing on an aging hard drive",
@@ -524,7 +595,14 @@
       "category": "heavy-apps",
       "categoryName": "Heavy Applications & Crashes",
       "categoryIcon": "💥",
-      "keywords": ["app crash", "not responding", "freezing", "program crash", "application error", "stopped working"],
+      "keywords": [
+        "app crash",
+        "not responding",
+        "freezing",
+        "program crash",
+        "application error",
+        "stopped working"
+      ],
       "causes": [
         "Corrupted application files or settings",
         "Missing or outdated runtime dependencies (.NET, Visual C++, DirectX)",
@@ -581,7 +659,15 @@
       "category": "heavy-apps",
       "categoryName": "Heavy Applications & Crashes",
       "categoryIcon": "💥",
-      "keywords": ["high resource", "too much CPU", "too much memory", "disk usage", "resource hog", "memory leak", "resource monitor"],
+      "keywords": [
+        "high resource",
+        "too much CPU",
+        "too much memory",
+        "disk usage",
+        "resource hog",
+        "memory leak",
+        "resource monitor"
+      ],
       "causes": [
         "Memory leak in the application (progressively using more RAM)",
         "Application poorly optimized or running complex operations",
@@ -637,7 +723,15 @@
       "category": "heavy-apps",
       "categoryName": "Heavy Applications & Crashes",
       "categoryIcon": "💥",
-      "keywords": ["install error", "uninstall error", "can't install", "can't remove", "installation failed", "msiexec", "leftover files"],
+      "keywords": [
+        "install error",
+        "uninstall error",
+        "can't install",
+        "can't remove",
+        "installation failed",
+        "msiexec",
+        "leftover files"
+      ],
       "causes": [
         "Windows Installer service not running or corrupted",
         "Previous installation left behind conflicting files",
@@ -684,6 +778,419 @@
           "detail": "If the installation involves Windows components (like .NET Framework or Visual C++), system file corruption may be the cause. Open Command Prompt as Admin:\n\nDISM /Online /Cleanup-Image /RestoreHealth\nsfc /scannow\n\nRestart and try the installation again. This repairs the Windows component store that manages system-level installations.",
           "adminRequired": true,
           "backupAdvised": false
+        }
+      ]
+    },
+    {
+      "id": "autodesk-complete-clean-uninstall",
+      "title": "Complete Clean Uninstall & Reinstall of Autodesk Products (Official Method)",
+      "symptom": "Autodesk installation is corrupted, stuck in a repair loop, or keeps failing to reinstall after a normal uninstall",
+      "description": "Official Autodesk step-by-step clean uninstall path covering AutoCAD, Revit, Civil 3D, Navisworks, Inventor, ODIS, AdskLicensing, Identity Manager, residual ProgramData/AppData folders, Registry cleanup, Microsoft Troubleshooter, and best-practice clean reinstallation.",
+      "category": "autodesk-cad",
+      "categoryName": "Autodesk & CAD Troubleshooting",
+      "categoryIcon": "🏗️",
+      "keywords": [
+        "autodesk",
+        "autocad",
+        "revit",
+        "civil 3d",
+        "navisworks",
+        "inventor",
+        "clean uninstall",
+        "reinstall",
+        "odis",
+        "removeodis",
+        "adsklicensing",
+        "identity manager",
+        "adsso",
+        "productinformation.pit",
+        "flexnet",
+        "clm",
+        "adlm",
+        "registry",
+        "residual files",
+        "fix it",
+        "troubleshooter",
+        "official autodesk"
+      ],
+      "causes": [
+        "Standard Control Panel uninstall leaves behind ODIS, AdskLicensing, Identity Manager, and cached license files",
+        "Corrupted ProductInformation.pit, AdskLicensingService database, or FLEXnet tracking files block new installs",
+        "Orphaned Windows Installer (MSI) registry keys make setup think an older version is still installed",
+        "Damaged Microsoft Visual C++ Runtime Libraries or leftover %TEMP% / C:\\Autodesk extraction files",
+        "Antivirus real-time scanning quarantined or locked Autodesk setup executables during installation"
+      ],
+      "whyItWorks": "Modern Autodesk products (2022–2026) rely on a shared stack: the On-Demand Install Service (AdODIS), Autodesk Desktop Licensing Service (AdskLicensing), Autodesk Identity Manager (2024+) or AdSSO (2020–2023), and hidden licensing databases in ProgramData. A normal uninstall only removes the front-end product while leaving corrupted shared services, cached XML/DB tokens, and registry records intact. Removing the entire stack in Autodesk's exact sequence, purging residual folders/registry keys, clearing orphaned MSI entries with Microsoft's Troubleshooter, and reinstalling cleanly onto a local drive restores a guaranteed factory-fresh environment.",
+      "references": [
+        {
+          "title": "Autodesk Official Support Portal",
+          "url": "https://www.autodesk.com/support",
+          "note": "Search exact official article: \"How to perform a Clean Uninstall of Autodesk products on Windows\""
+        },
+        {
+          "title": "Autodesk Account — Product Updates & Offline Downloads",
+          "url": "https://manage.autodesk.com/products/updates",
+          "note": "Download fresh base installers, Custom Install packages, AdODIS, Licensing Service, and Identity Manager updates"
+        },
+        {
+          "title": "Microsoft Program Install and Uninstall Troubleshooter",
+          "url": "https://support.microsoft.com/en-us/help/17588/fix-problems-that-block-programs-from-being-installed-or-removed",
+          "note": "Official Microsoft utility recommended by Autodesk to remove stuck or orphaned MSI product entries"
+        },
+        {
+          "title": "Microsoft Latest Supported Visual C++ Redistributable",
+          "url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
+          "note": "Download fresh x86 and x64 Visual C++ 2015–2022 runtime packages before clean reinstallation"
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "Back up custom CAD/BIM settings and stop Autodesk services",
+          "detail": "Before removing anything, export your custom workspaces, templates (.dwt/.rte), plot styles (.ctb/.stb), LISP routines, and Revit/Civil 3D shared parameter files.\n\nThen press Windows+R, type 'services.msc', and stop these services if running:\n• Autodesk Desktop Licensing Service (AdskLicensingService)\n• Autodesk Access Service Host\n• Autodesk FlexNet Licensing Service (if present)\n\nAlso open Task Manager and end any lingering processes: acad.exe, Revit.exe, AdskLicensingAgent.exe, AdskIdentityManager.exe, or AdODIS/Setup.exe.",
+          "warning": "Back up custom drawings, Revit local files (sync to central first), plot styles, tool palettes, and license server details before starting a clean uninstall.",
+          "adminRequired": true,
+          "backupAdvised": true,
+          "command": "net stop AdskLicensingService"
+        },
+        {
+          "instruction": "Uninstall Autodesk products via Control Panel (appwiz.cpl)",
+          "detail": "Press Windows+R, type 'appwiz.cpl', and press Enter to open Programs and Features.\n\nUninstall each target Autodesk application one by one (e.g., AutoCAD, Revit, Civil 3D, Navisworks, Inventor) and leave shared libraries (such as Material Libraries) for last if removing ALL Autodesk products.\n\nOfficial Autodesk note: Do NOT uninstall \"Autodesk Genuine Service\" during standard product cleanup unless specifically instructed by Autodesk Support.",
+          "adminRequired": true,
+          "backupAdvised": true
+        },
+        {
+          "instruction": "Remove Autodesk Installer Service (AdODIS)",
+          "detail": "Open File Explorer and navigate to:\nC:\\Program Files\\Autodesk\\AdODIS\\V1\\\n\nRight-click RemoveODIS.exe and choose \"Run as administrator\". Follow the prompts until removal finishes.\n\nOnly perform this step if you are cleaning the full Autodesk installation stack or fixing corrupted ODIS installer failures.",
+          "adminRequired": true,
+          "backupAdvised": false,
+          "command": "\"C:\\Program Files\\Autodesk\\AdODIS\\V1\\RemoveODIS.exe\""
+        },
+        {
+          "instruction": "Remove Autodesk Desktop Licensing Service (AdskLicensing)",
+          "detail": "Navigate in File Explorer to:\nC:\\Program Files (x86)\\Common Files\\Autodesk Shared\\AdskLicensing\\\n\nRight-click Uninstall.exe and select \"Run as administrator\". Wait until the folder is completely empty — this confirms AdskLicensingService has been cleanly unregistered and removed.",
+          "adminRequired": true,
+          "backupAdvised": false,
+          "command": "\"C:\\Program Files (x86)\\Common Files\\Autodesk Shared\\AdskLicensing\\uninstall.exe\""
+        },
+        {
+          "instruction": "Remove Autodesk Identity Manager (2024+) or AdSSO (2020–2023)",
+          "detail": "For 2024 and newer products:\n• Open Control Panel (appwiz.cpl) and uninstall \"Autodesk Identity Manager\", OR\n• Navigate to C:\\Program Files\\Autodesk\\AdskIdentityManager\\, right-click uninstall.exe, and choose \"Run as administrator\".\n\nFor 2020–2023 products:\n• In Control Panel (appwiz.cpl), uninstall \"Autodesk Single Sign-On Component\" (AdSSO).",
+          "adminRequired": true,
+          "backupAdvised": false,
+          "command": "\"C:\\Program Files\\Autodesk\\AdskIdentityManager\\uninstall.exe\""
+        },
+        {
+          "instruction": "Delete residual Autodesk folders and licensing caches",
+          "detail": "In File Explorer, click View > Show > Hidden items so ProgramData and AppData are visible. If removing ALL Autodesk products (or replace with the specific <Product> subfolder if keeping other Autodesk apps), delete these residual paths:\n\n• C:\\Program Files\\Autodesk\\<Product>\n• C:\\Program Files (x86)\\Autodesk\\<Product>\n• C:\\Program Files\\Common Files\\Autodesk Shared\\\n• C:\\Program Files (x86)\\Common Files\\Autodesk Shared\\\n• C:\\ProgramData\\Autodesk\\ (contains AdskLicensingService, CLM, Adlm\\ProductInformation.pit)\n• C:\\ProgramData\\FLEXnet\\ (delete only adskflex* files if resetting activations)\n• %AppData%\\Autodesk\\<Product>\n• %LocalAppData%\\Autodesk\\ (includes ODIS, Web Services, Identity Services)\n• C:\\Autodesk\\ (old extracted installers)\n\nAlso press Windows+R, type '%TEMP%', select all (Ctrl+A), delete everything possible, and skip files currently locked by Windows.",
+          "warning": "Deleting the entire C:\\ProgramData\\Autodesk or FLEXnet folder clears ALL Autodesk product license registrations on this PC. If other Autodesk apps must remain working, delete only the affected product subfolder and back up ProductInformation.pit first.",
+          "adminRequired": true,
+          "backupAdvised": true
+        },
+        {
+          "instruction": "Clean leftover Autodesk Registry keys (export backup first)",
+          "detail": "Press Windows+R, type 'regedit', and press Enter. First click File > Export and save a full registry backup (.reg) to your Desktop (or create a System Restore point).\n\nDelete these keys if they still exist (or only the specific product subkeys if keeping other Autodesk products):\n• HKEY_CURRENT_USER\\SOFTWARE\\Autodesk\n• HKEY_LOCAL_MACHINE\\SOFTWARE\\Autodesk\n\nThen check for orphaned product entries under:\n• HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\n• HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\n\nRemove only entries clearly belonging to the uninstalled Autodesk product.",
+          "warning": "CAUTION: Always export a registry backup before deleting keys. Wrong registry edits can break other software or Windows.",
+          "adminRequired": true,
+          "backupAdvised": true
+        },
+        {
+          "instruction": "Purge ghost MSI entries with Microsoft Troubleshooter and reboot",
+          "detail": "Download and run the official Microsoft Program Install and Uninstall Troubleshooter (formerly Microsoft Fix It):\n1. Launch the tool and click Next.\n2. Choose \"Uninstalling\".\n3. Scan the list for any stubborn/orphaned Autodesk product or component entries and remove them one by one.\n4. When finished, restart your computer completely before attempting reinstallation.",
+          "adminRequired": true,
+          "backupAdvised": false
+        },
+        {
+          "instruction": "Perform the best-practice Clean Reinstallation",
+          "detail": "After rebooting, follow Autodesk's recommended clean install sequence for a 100% reliable installation:\n\n1. Check Windows Updates and confirm no pending restart is waiting.\n2. Sign in with a local Administrator account and temporarily pause aggressive third-party antivirus scanning (or add Autodesk folder exclusions first).\n3. Download a fresh installer from manage.autodesk.com — prefer \"Download\" (full package) or \"Custom Install\" over browser-streaming installs on restricted/corporate networks.\n4. Install on a local drive (C:\\) with at least 20–40 GB free space — never an external or network drive.\n5. Repair or install fresh Microsoft Visual C++ 2015–2022 Redistributables (both x86 and x64).\n6. Right-click Setup.exe > Run as administrator.\n7. After install completes, open Autodesk Access and install the latest AdODIS, Autodesk Desktop Licensing Service, Identity Manager, and product hotfixes.\n8. Reboot once more, then launch the product and sign in.",
+          "adminRequired": true,
+          "backupAdvised": false
+        }
+      ]
+    },
+    {
+      "id": "autodesk-install-errors-1603-3050-4005",
+      "title": "Fix Autodesk Installation Errors (1603, 3050, 3051, 4005 & ODIS Failures)",
+      "symptom": "Autodesk setup or update fails with Error 1603, Error 4005, Error 3050, Error 3051, or \"Install failed\" / ODIS crash",
+      "description": "Diagnose and fix the most common Autodesk ODIS and Windows Installer errors using official Autodesk steps: inspecting Install.log, resetting AdODIS, repairing Visual C++ runtimes, fixing Licensing Service logon permissions, and clearing stuck installer caches.",
+      "category": "autodesk-cad",
+      "categoryName": "Autodesk & CAD Troubleshooting",
+      "categoryIcon": "🏗️",
+      "keywords": [
+        "autodesk",
+        "error 1603",
+        "1603",
+        "error 4005",
+        "4005",
+        "error 3050",
+        "3050",
+        "error 3051",
+        "3051",
+        "odis",
+        "adodis",
+        "install failed",
+        "update failed",
+        "visual c++",
+        "vcredist",
+        "install.log",
+        "summary.log",
+        "autodesk access service host"
+      ],
+      "causes": [
+        "Error 1603: Fatal MSI/setup error from damaged Visual C++ libraries, missing permissions, antivirus blocking, or wrong AdskLicensingService logon account",
+        "Error 4005: Corrupted ODIS framework, damaged download cache, or attempting to install onto an external drive",
+        "Errors 3050 / 3051: Applying a product update/content pack when the base product is missing/corrupted, or outdated AdODIS installer",
+        "Stuck background Autodesk Access Service Host or pending Windows reboot locking system files",
+        "Corrupted files inside %LocalAppData%\\Autodesk\\ODIS or %TEMP%"
+      ],
+      "whyItWorks": "Autodesk's modern installer (ODIS) chains together prerequisites (Visual C++, .NET, WebView2), the base MSI/MSIX package, and licensing services. If even one sub-package fails, the installer aborts with a generic error code like 1603, 4005, 3050, or 3051. Inspecting Summary.log and Install.log reveals the exact failing sub-component, while resetting AdODIS, refreshing Visual C++ runtimes, fixing the Licensing Service logon account, and clearing ODIS temp caches eliminate the root blockers so setup completes cleanly.",
+      "references": [
+        {
+          "title": "Autodesk Official Support Portal",
+          "url": "https://www.autodesk.com/support",
+          "note": "Search exact error code: \"Error 1603\", \"Error 4005\", \"Error 3050\", or \"Error 3051\" in Autodesk Knowledge Network"
+        },
+        {
+          "title": "Autodesk Account — Product Updates & ODIS Downloads",
+          "url": "https://manage.autodesk.com/products/updates",
+          "note": "Download latest base products and standalone installer updates"
+        },
+        {
+          "title": "Microsoft Latest Supported Visual C++ Redistributable",
+          "url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
+          "note": "Install matching x86 and x64 Visual C++ 2015–2022 runtimes cleanly"
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "Read the exact failure inside ODIS Install.log and Summary.log",
+          "detail": "Press Windows+R, paste %LocalAppData%\\Autodesk\\ODIS and press Enter.\n\nOpen Summary.log first (and Install.log if needed) in Notepad and scroll to the bottom for \"Exit Code\" or \"FAILURE\". This instantly tells you whether the failure was Visual C++, AdskLicensing, an external drive path, an update missing its base app (3050/3051), or an antivirus block.",
+          "adminRequired": false,
+          "backupAdvised": false,
+          "command": "explorer \"%LocalAppData%\\Autodesk\\ODIS\""
+        },
+        {
+          "instruction": "Check Error 3050 / 3051: verify the base product is installed first",
+          "detail": "Errors 3050 and 3051 happen most often when installing an Autodesk update or content pack (e.g., AutoCAD 2025.1 Update, Revit hotfix, Vault/Inventor Content) without the core base version installed or with a damaged base registration.\n\nOpen appwiz.cpl and confirm the matching main product version is installed. If it is missing, install the base version first from manage.autodesk.com. If it is installed, run a clean uninstall/reinstall of the base product.",
+          "adminRequired": true,
+          "backupAdvised": false
+        },
+        {
+          "instruction": "Stop Autodesk Access Service Host and reset AdODIS (fixes 4005 & 3050/3051)",
+          "detail": "1. Press Windows+R, type 'services.msc', right-click \"Autodesk Access Service Host\", and click Stop.\n2. Navigate to C:\\Program Files\\Autodesk\\AdODIS\\V1\\\n3. Right-click RemoveODIS.exe and choose \"Run as administrator\" (if missing, delete the contents of the V1 folder).\n4. Download and run the latest AdODIS-installer.exe as Administrator from Autodesk Support.\n5. Clear %LocalAppData%\\Autodesk\\ODIS and %TEMP% before retrying setup.",
+          "adminRequired": true,
+          "backupAdvised": false,
+          "command": "net stop \"Autodesk Access Service Host\""
+        },
+        {
+          "instruction": "Set Autodesk Desktop Licensing Service Log On to Local System (fixes Error 1603)",
+          "detail": "Press Windows+R, type 'services.msc', and press Enter.\n1. Find \"Autodesk Desktop Licensing Service\".\n2. Right-click it > Stop (if running).\n3. Right-click > Properties > Log On tab.\n4. Select \"Local System account\", click Apply > OK.\n5. Right-click the service > Start.\n\nIf the service is missing or fails to start, uninstall and reinstall the latest Autodesk Desktop Licensing Service from C:\\Program Files (x86)\\Common Files\\Autodesk Shared\\AdskLicensing\\uninstall.exe.",
+          "adminRequired": true,
+          "backupAdvised": false,
+          "command": "sc query AdskLicensingService"
+        },
+        {
+          "instruction": "Remove and reinstall Microsoft Visual C++ Runtime Libraries (x86 & x64)",
+          "detail": "Corrupted C++ runtimes are a top cause of Error 1603 and general install failures:\n1. Open Control Panel (appwiz.cpl) and search \"C++\".\n2. Uninstall all damaged/older Microsoft Visual C++ Redistributables (or use Change > Repair on 2015–2022 x86 & x64 first).\n3. Restart your PC.\n4. Install fresh packages either from your extracted installer folder (C:\\Autodesk\\...\\3rdParty\\x64\\VCRedist and x86) or directly from Microsoft's official Visual C++ download page (install BOTH x86 and x64 even on 64-bit Windows).\n5. Restart your PC again.",
+          "adminRequired": true,
+          "backupAdvised": true
+        },
+        {
+          "instruction": "Verify local install drive, disable AV/VPN interference, and run as Admin",
+          "detail": "Before re-running setup:\n• Install strictly to a local drive (C:\\) with ample free space — external USB drives trigger Error 4005.\n• Temporarily disconnect strict VPN/proxy rules and pause aggressive antivirus/sandbox tools (or add exclusions for C:\\Program Files\\Autodesk and C:\\Autodesk).\n• Make sure no Windows Update restart is pending.\n• Right-click Setup.exe > \"Run as administrator\".",
+          "adminRequired": true,
+          "backupAdvised": false
+        },
+        {
+          "instruction": "Repair Windows component store if MSI/NET prerequisites still fail",
+          "detail": "If Windows Installer or .NET prerequisites keep throwing Error 1603, open Command Prompt as Administrator and run DISM followed by SFC, then reboot and re-run the Autodesk installer.",
+          "adminRequired": true,
+          "backupAdvised": false,
+          "command": "DISM /Online /Cleanup-Image /RestoreHealth && sfc /scannow"
+        }
+      ]
+    },
+    {
+      "id": "autodesk-licensing-identity-sso-fix",
+      "title": "Fix Autodesk Licensing, Identity Manager & Sign-In Errors After Install",
+      "symptom": "After installing an Autodesk app, it shows \"A licensing error occurred\", \"License manager is not functioning\", blank sign-in screen, or sign-in loop",
+      "description": "Step-by-step official Autodesk fix for post-installation licensing, authentication, AdskLicensingService, Autodesk Identity Manager (2024+), AdSSO (2020–2023), WebView2, and system clock errors.",
+      "category": "autodesk-cad",
+      "categoryName": "Autodesk & CAD Troubleshooting",
+      "categoryIcon": "🏗️",
+      "keywords": [
+        "autodesk",
+        "licensing error",
+        "license manager",
+        "adsklicensing",
+        "adsklicensingservice",
+        "identity manager",
+        "adskidentitymanager",
+        "adsso",
+        "single sign-on",
+        "sign in",
+        "loginstate.xml",
+        "idservices.db",
+        "blank sign in",
+        "webview2",
+        "clock sync",
+        "flexnet",
+        "token"
+      ],
+      "causes": [
+        "Autodesk Desktop Licensing Service (AdskLicensingService) is stopped, disabled, or corrupted",
+        "Corrupted credential cache in loginstate.xml or idservices.db after update or password change",
+        "Outdated or broken Autodesk Identity Manager (2024+) or AdSSO (2020–2023) component",
+        "Missing or damaged Microsoft Edge WebView2 / Visual C++ 2015–2022 causing blank or crashing login windows",
+        "System clock/timezone out of sync breaking OAuth 2.0 HTTPS tokens, or firewall/AV blocking licensing agents"
+      ],
+      "whyItWorks": "Autodesk products use a two-part trust chain after installation: AdskLicensingService validates your license locally while Identity Manager (2024+) or AdSSO (2020–2023) handles OAuth 2.0 browser sign-in through Microsoft Edge WebView2. Clearing cached XML/DB tokens forces a clean handshake, repairing the licensing/identity packages restores broken binaries, syncing system time fixes TLS/OAuth signature rejection, and whitelisting the agents prevents antivirus software from killing the handshake silently.",
+      "references": [
+        {
+          "title": "Autodesk Official Support Portal",
+          "url": "https://www.autodesk.com/support",
+          "note": "Search: \"Autodesk Desktop Licensing Service Download\" or \"Autodesk Identity Manager component update (Windows)\""
+        },
+        {
+          "title": "Autodesk Account — Product Updates & Licensing Components",
+          "url": "https://manage.autodesk.com/products/updates",
+          "note": "Pull the latest certified Licensing Service, Identity Manager, and AdSSO updates for your license"
+        },
+        {
+          "title": "Microsoft Latest Supported Visual C++ Redistributable",
+          "url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
+          "note": "Required runtime dependency for Autodesk Identity Manager and WebView2 sign-in UI"
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "Verify and start Autodesk Desktop Licensing Service",
+          "detail": "Press Windows+R, type 'services.msc', and locate \"Autodesk Desktop Licensing Service\".\n• Confirm Startup Type is set to \"Automatic\".\n• If Status is not Running, right-click > Start.\n• On the Log On tab, ensure it is set to \"Local System account\".\n\nYou can also verify it immediately from an elevated Command Prompt.",
+          "adminRequired": true,
+          "backupAdvised": false,
+          "command": "sc config AdskLicensingService start= auto && sc start AdskLicensingService"
+        },
+        {
+          "instruction": "Clear corrupted Autodesk sign-in cache (loginstate.xml & idservices.db)",
+          "detail": "Close ALL Autodesk applications completely.\n\n1. Press Windows+R, type %LocalAppData%\\Autodesk\\Web Services and press Enter. Delete loginstate.xml if present.\n2. Press Windows+R, type %LocalAppData%\\Autodesk\\Identity Services and press Enter. Delete idservices.db if present.\n3. Relaunch your Autodesk product and sign in fresh.\n\nThis clears expired or corrupted OAuth tokens without uninstalling any software.",
+          "adminRequired": false,
+          "backupAdvised": false,
+          "command": "del /f /q \"%LocalAppData%\\Autodesk\\Web Services\\loginstate.xml\" \"%LocalAppData%\\Autodesk\\Identity Services\\idservices.db\""
+        },
+        {
+          "instruction": "Reinstall Autodesk Desktop Licensing Service cleanly",
+          "detail": "1. Navigate to C:\\Program Files (x86)\\Common Files\\Autodesk Shared\\AdskLicensing\\\n2. Right-click uninstall.exe and select \"Run as administrator\".\n3. Wait until the folder is completely empty.\n4. Download and install the latest Autodesk Desktop Licensing Service update from manage.autodesk.com/products/updates or Autodesk Support.\n5. Confirm AdskLicensingService is Running in services.msc.",
+          "adminRequired": true,
+          "backupAdvised": false,
+          "command": "\"C:\\Program Files (x86)\\Common Files\\Autodesk Shared\\AdskLicensing\\uninstall.exe\""
+        },
+        {
+          "instruction": "Reinstall Autodesk Identity Manager (2024+) or AdSSO (2020–2023)",
+          "detail": "• For 2024 and newer products: Uninstall \"Autodesk Identity Manager\" from Control Panel (appwiz.cpl) — or run C:\\Program Files\\Autodesk\\AdskIdentityManager\\uninstall.exe as Administrator. Reboot, then install the latest Autodesk Identity Manager update for Windows.\n• For 2020–2023 products: Uninstall \"Autodesk Single Sign-On Component\" (AdSSO) from Control Panel and install the latest AdSSO update matching your version.",
+          "adminRequired": true,
+          "backupAdvised": false
+        },
+        {
+          "instruction": "Repair WebView2 and Visual C++ runtimes (fixes blank sign-in dialog)",
+          "detail": "If the sign-in window opens completely white, blank, or crashes immediately:\n1. Open Control Panel (appwiz.cpl).\n2. Select Microsoft Visual C++ 2015–2022 Redistributable (x64 and x86) > Change > Repair.\n3. Check Microsoft Edge WebView2 Runtime — repair or reinstall the latest Evergreen Standalone installer from Microsoft.\n4. Reboot and retry sign-in.",
+          "adminRequired": true,
+          "backupAdvised": false
+        },
+        {
+          "instruction": "Synchronize Windows system clock & check AV/firewall exclusions",
+          "detail": "If your clock is off by even a few minutes, Autodesk OAuth 2.0 tokens fail validation:\n1. Open Settings > Time & language > Date & time > click \"Sync now\" (or run w32tm /resync as Admin).\n2. Add antivirus/EDR exclusions for:\n• C:\\Program Files (x86)\\Common Files\\Autodesk Shared\\\n• C:\\Program Files\\Autodesk\\AdskIdentityManager\\\n• C:\\Program Files\\Autodesk\\Autodesk AdSSO\\\n• C:\\ProgramData\\FlexNet\\\n• Processes: AdskLicensingService.exe and AdskLicensingAgent.exe",
+          "adminRequired": true,
+          "backupAdvised": false,
+          "command": "w32tm /resync /force"
+        }
+      ]
+    },
+    {
+      "id": "autodesk-post-install-crashes-reset",
+      "title": "Fix AutoCAD, Revit & Autodesk Post-Install Crashes, Hangs & Slow Performance",
+      "symptom": "AutoCAD, Revit, Civil 3D, or Navisworks crashes right after launch, freezes on splash screen, throws DLL/add-in errors, or runs slowly after install",
+      "description": "Official Autodesk post-installation troubleshooting playbook: Reset AutoCAD to defaults, read Revit Journal logs to catch crashing DLLs/add-ins, assign High-Performance GPU, configure official AV exclusions, and apply Autodesk Access updates.",
+      "category": "autodesk-cad",
+      "categoryName": "Autodesk & CAD Troubleshooting",
+      "categoryIcon": "🏗️",
+      "keywords": [
+        "autodesk",
+        "autocad crash",
+        "revit crash",
+        "civil 3d crash",
+        "reset autocad",
+        "reset settings to default",
+        "revit journal",
+        "journals",
+        "add-in crash",
+        "dll error",
+        "splash screen freeze",
+        "antivirus exclusions",
+        "dwg",
+        "rvt",
+        "gpu",
+        "hardware acceleration",
+        "slow autodesk",
+        "post install crash"
+      ],
+      "causes": [
+        "Corrupted user profile, workspace, or acad.cfg lock file after installation or migrating older settings",
+        "Incompatible third-party Revit/AutoCAD add-in or plugin DLL failing during startup",
+        "Laptop running CAD/BIM on integrated graphics instead of dedicated NVIDIA/AMD workstation GPU",
+        "Antivirus scanning live .dwg, .rvt, .rws, .slog, .dat, .ipt, or .iam files and locking worksharing",
+        "Missing latest product Update/Hotfix from Autodesk Access or outdated GPU driver"
+      ],
+      "whyItWorks": "Most post-installation crashes aren't caused by the core program failing to install — they come from migrated corrupted user settings, conflicting third-party add-ins, wrong GPU selection, or real-time antivirus file locks. Resetting AutoCAD cleanly rebuilds default profile keys while creating a ZIP backup; reading the bottom of the latest Revit Journal pinpoints the exact failing add-in or DLL; GPU and antivirus exclusions remove the #1 performance and lock-up bottlenecks.",
+      "references": [
+        {
+          "title": "Autodesk Official Support Portal",
+          "url": "https://www.autodesk.com/support",
+          "note": "Search: \"How to reset AutoCAD to defaults\" or \"How to set up antivirus (AV) exclusions for Autodesk products\""
+        },
+        {
+          "title": "Autodesk Account — Latest Product Updates & Hotfixes",
+          "url": "https://manage.autodesk.com/products/updates",
+          "note": "Install certified graphics/stability hotfixes for AutoCAD, Revit, Civil 3D, Navisworks, and Inventor"
+        }
+      ],
+      "steps": [
+        {
+          "instruction": "Kill stuck background Autodesk processes",
+          "detail": "Press Ctrl+Shift+Esc to open Task Manager. End any lingering instances of acad.exe, Revit.exe, AdskLicensingAgent.exe, or setup helpers. This immediately resolves locked configuration errors such as \"acad.cfg is locked\" or frozen splash screens.",
+          "adminRequired": false,
+          "backupAdvised": false
+        },
+        {
+          "instruction": "Reset AutoCAD to Default Settings (with automatic ZIP backup)",
+          "detail": "For AutoCAD and vertical toolsets (Civil 3D, Architecture, MEP, Plant 3D, Electrical):\n1. Close AutoCAD completely.\n2. Open Start Menu > All Apps > Autodesk / AutoCAD 20xx.\n3. Click \"Reset Settings to Default\".\n4. ALWAYS select \"Back up and Reset Settings\" first so your custom settings are archived to a ZIP file.\n5. Wait for the utility to finish and relaunch AutoCAD automatically.\n\nNote: For specialized toolsets (Electrical, Plant 3D), back up project databases and custom symbol libraries separately first.",
+          "adminRequired": false,
+          "backupAdvised": true
+        },
+        {
+          "instruction": "Diagnose Revit crashes with Journal Files and isolate add-ins",
+          "detail": "Revit records every startup step, DLL load, and error in text-based Journal Files located at:\n%LocalAppData%\\Autodesk\\Revit\\Revit <version>\\Journals\\\n\n1. Sort by Date Modified and open the newest journal.XXXX.txt in Notepad.\n2. Scroll to the very bottom lines to see the exact command, ribbon tab, or third-party add-in DLL loaded right before the crash.\n3. Temporarily move suspect add-ins out of %ProgramData%\\Autodesk\\Revit\\Addins\\<version>\\ to test launching Revit cleanly.\n4. If settings remain corrupted, rename the matching user config folder under %AppData%\\Autodesk\\Revit\\ so Revit regenerates fresh defaults.",
+          "adminRequired": false,
+          "backupAdvised": true,
+          "command": "explorer \"%LocalAppData%\\Autodesk\\Revit\""
+        },
+        {
+          "instruction": "Update GPU driver and force High-Performance GPU in Windows Settings",
+          "detail": "1. Open Windows Settings > System > Display > Graphics.\n2. Click Browse and add acad.exe / Revit.exe (typically under C:\\Program Files\\Autodesk\\<Product>\\).\n3. Click Options > select \"High Performance\" (dedicated NVIDIA RTX/Quadro or AMD Radeon Pro GPU) > Save.\n4. Update to the latest Autodesk-certified Studio/Enterprise GPU driver (clean install option recommended).",
+          "adminRequired": false,
+          "backupAdvised": false
+        },
+        {
+          "instruction": "Apply official Autodesk Antivirus (AV) exclusions",
+          "detail": "Prevent antivirus real-time scanning from stalling or corrupting CAD/BIM files by excluding:\n\nFolders:\n• C:\\Program Files\\Autodesk\\\n• C:\\Program Files\\Common Files\\Autodesk Shared\\\n• C:\\Program Files (x86)\\Autodesk\\\n• C:\\Program Files (x86)\\Common Files\\Autodesk Shared\\\n• C:\\ProgramData\\Autodesk\\\n• C:\\ProgramData\\FlexNet\\\n• %AppData%\\Autodesk\\ & %LocalAppData%\\Autodesk\\\n\nProcesses:\n• acad.exe, AdskLicensingAgent.exe, AdskLicensingService.exe\n\nFile Extensions:\n• CAD / Vault: .dwg, .dxf, .ipt, .iam, .idw, .ipn\n• Revit Worksharing: .rvt, .rws, .dat, .slog",
+          "warning": "On company-managed laptops (such as enterprise EDR/Defender), submit these official Autodesk exclusions to your IT Security team rather than disabling antivirus protections.",
+          "adminRequired": true,
+          "backupAdvised": false
+        },
+        {
+          "instruction": "Install latest updates via Autodesk Access and verify system integrity",
+          "detail": "Open Autodesk Access (or visit manage.autodesk.com/products/updates) and install all pending product updates, hotfixes, and shared component patches (AdODIS, Licensing Service, Identity Manager). If crashes still mention missing Windows DLLs, run DISM and SFC in Command Prompt as Administrator and reboot.",
+          "adminRequired": true,
+          "backupAdvised": false,
+          "command": "sfc /scannow"
         }
       ]
     }

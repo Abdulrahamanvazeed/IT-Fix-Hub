@@ -21,6 +21,9 @@ export default function WindowsScreenshot({
 }) {
   const [copied, setCopied] = useState(false);
   const [is3DActive, setIs3DActive] = useState(false);
+  const [isOrbiting, setIsOrbiting] = useState(false);
+  const [manualAngle, setManualAngle] = useState(0);
+  const [mouseTilt, setMouseTilt] = useState({ x: 5, y: -4 });
   
   // Detect OS from prop, title, type or command
   const cmdString = data.command || '';
@@ -47,6 +50,37 @@ export default function WindowsScreenshot({
     setResetFeedback(null);
   }, [type, title, detectedOS]);
 
+  const handleMouseMove = (e) => {
+    if (!is3DActive || isOrbiting) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const xPercent = (x / rect.width) - 0.5;
+    const yPercent = (y / rect.height) - 0.5;
+    setMouseTilt({
+      x: -(yPercent * 20),
+      y: xPercent * 26
+    });
+  };
+
+  const handleMouseLeave = () => {
+    if (!isOrbiting) {
+      setMouseTilt({ x: 5, y: -4 });
+    }
+  };
+
+  const get3DStyle = () => {
+    if (isOrbiting) return {}; // Handled by CSS keyframe orbit360
+    if (is3DActive) {
+      const rotY = manualAngle !== 0 ? manualAngle : mouseTilt.y;
+      return {
+        transform: `perspective(1400px) rotateX(${mouseTilt.x.toFixed(1)}deg) rotateY(${rotY}deg) translateZ(24px)`,
+        transition: manualAngle !== 0 ? 'none' : 'transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1)'
+      };
+    }
+    return {};
+  };
+
   const handleCopy = (text) => {
     if (!text) return;
     navigator.clipboard.writeText(text);
@@ -61,7 +95,7 @@ export default function WindowsScreenshot({
 
   return (
     <div className="win-screenshot-wrapper">
-      {/* Top Meta Bar */}
+      {/* Top Meta Bar with 360 & 3D Controls */}
       <div className="win-screenshot-bar">
         <span className="win-screenshot-tag">
           <span className="win-screenshot-pulse"></span>
@@ -76,21 +110,82 @@ export default function WindowsScreenshot({
             }
           </span>
         </span>
-        <button 
-          type="button" 
-          className={`win-3d-toggle ${is3DActive ? 'active' : ''}`}
-          onClick={() => setIs3DActive(!is3DActive)}
-          title="Toggle 3D View Perspective"
-        >
-          {is3DActive ? '🧊 3D View: ON' : '🧊 Toggle 3D View'}
-        </button>
+
+        {/* 360° & 3D Interactive Control Panel */}
+        <div className="win-3d-controls-panel">
+          <button 
+            type="button" 
+            className={`win-3d-action-btn ${is3DActive && !isOrbiting && manualAngle === 0 ? 'active' : ''}`}
+            onClick={() => {
+              setIs3DActive(!is3DActive);
+              setIsOrbiting(false);
+              setManualAngle(0);
+            }}
+            title="Interactive Mouse-Tracking 3D Gyro"
+          >
+            {is3DActive && !isOrbiting && manualAngle === 0 ? '🧊 3D Gyro: ON' : '🧊 3D Tilt'}
+          </button>
+
+          <button 
+            type="button" 
+            className={`win-3d-action-btn win-3d-orbit-btn ${isOrbiting ? 'active' : ''}`}
+            onClick={() => {
+              const next = !isOrbiting;
+              setIsOrbiting(next);
+              setIs3DActive(next);
+              setManualAngle(0);
+            }}
+            title="Continuous 360-degree Turntable Spin"
+          >
+            🔄 360° Orbit {isOrbiting ? '●' : ''}
+          </button>
+
+          <div className="win-3d-spin-control" title="Drag slider to manually rotate 360 degrees">
+            <span className="win-3d-spin-deg">{manualAngle}°</span>
+            <input 
+              type="range" 
+              min="0" 
+              max="360" 
+              value={manualAngle}
+              onChange={(e) => {
+                setManualAngle(Number(e.target.value));
+                setIsOrbiting(false);
+                setIs3DActive(true);
+              }}
+              className="win-3d-angle-slider"
+              aria-label="360 degree spin angle"
+            />
+          </div>
+
+          {(is3DActive || isOrbiting || manualAngle !== 0) && (
+            <button 
+              type="button" 
+              className="win-3d-action-btn win-3d-flat-btn"
+              onClick={() => {
+                setIs3DActive(false);
+                setIsOrbiting(false);
+                setManualAngle(0);
+                setMouseTilt({ x: 5, y: -4 });
+              }}
+              title="Reset View to Flat 2D"
+            >
+              🎯 2D Flat
+            </button>
+          )}
+        </div>
       </div>
 
       {/* =========================================================================
           1. ANDROID AUTHENTIC PHONE SCREEN
          ========================================================================= */}
       {detectedOS === 'android' && (
-        <div className={`os-phone-frame android-frame ${is3DActive ? 'win-3d-tilt' : ''}`}>
+        <div 
+          className={`os-phone-frame android-frame ${is3DActive ? 'win-3d-tilt' : ''} ${isOrbiting ? 'win-3d-orbiting' : ''}`}
+          style={get3DStyle()}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+        >
+          <div className="win-3d-holographic-glare" aria-hidden="true" style={{ opacity: is3DActive || isOrbiting ? 0.35 : 0 }}></div>
           {/* Status Bar */}
           <div className="android-status-bar">
             <span className="android-time">10:30</span>
@@ -254,7 +349,13 @@ export default function WindowsScreenshot({
           2. iOS AUTHENTIC iPHONE SCREEN
          ========================================================================= */}
       {detectedOS === 'ios' && (
-        <div className={`os-phone-frame ios-frame ${is3DActive ? 'win-3d-tilt' : ''}`}>
+        <div 
+          className={`os-phone-frame ios-frame ${is3DActive ? 'win-3d-tilt' : ''} ${isOrbiting ? 'win-3d-orbiting' : ''}`}
+          style={get3DStyle()}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+        >
+          <div className="win-3d-holographic-glare" aria-hidden="true" style={{ opacity: is3DActive || isOrbiting ? 0.35 : 0 }}></div>
           {/* Dynamic Island Notch */}
           <div className="ios-dynamic-island">
             <span className="ios-island-cam"></span>
@@ -402,7 +503,13 @@ export default function WindowsScreenshot({
           3. DUAL BOOT (GNU GRUB 2 BOOTLOADER)
          ========================================================================= */}
       {detectedOS === 'dualboot' && (
-        <div className={`os-grub-frame ${is3DActive ? 'win-3d-tilt' : ''}`}>
+        <div 
+          className={`os-grub-frame ${is3DActive ? 'win-3d-tilt' : ''} ${isOrbiting ? 'win-3d-orbiting' : ''}`}
+          style={get3DStyle()}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+        >
+          <div className="win-3d-holographic-glare" aria-hidden="true" style={{ opacity: is3DActive || isOrbiting ? 0.35 : 0 }}></div>
           <div className="grub-topbar">
             <span>GNU GRUB  version 2.06 — Cross-Platform OS Boot Selector</span>
             <span className="grub-status-pill">Interactive BIOS/UEFI</span>
@@ -482,7 +589,13 @@ export default function WindowsScreenshot({
           4. DESKTOP WINDOWS (WINDOWS 11, macOS, LINUX)
          ========================================================================= */}
       {(detectedOS === 'windows' || detectedOS === 'macos' || detectedOS === 'linux') && (
-        <div className={`win-window-frame ${is3DActive ? 'win-3d-tilt' : ''} ${detectedOS === 'macos' ? 'win-theme-mac' : (detectedOS === 'linux' ? 'win-theme-linux' : `win-theme-${type}`)}`}>
+        <div 
+          className={`win-window-frame ${is3DActive ? 'win-3d-tilt' : ''} ${isOrbiting ? 'win-3d-orbiting' : ''} ${detectedOS === 'macos' ? 'win-theme-mac' : (detectedOS === 'linux' ? 'win-theme-linux' : `win-theme-${type}`)}`}
+          style={get3DStyle()}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+        >
+          <div className="win-3d-holographic-glare" aria-hidden="true" style={{ opacity: is3DActive || isOrbiting ? 0.35 : 0 }}></div>
           {/* Title Bar */}
           <div className="win-titlebar">
             <div className="win-titlebar-left">

@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useParams, useSearchParams, useNavigate } from 'react-router-dom';
 import SearchBar from '../components/SearchBar';
 import CategoryFilter from '../components/CategoryFilter';
@@ -16,6 +16,11 @@ export default function GuidesLibrary() {
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState(initialCategory);
   const [activeLevel, setActiveLevel] = useState('');
+
+  // Keep category synced with URL search params when navigating across OSes
+  useEffect(() => {
+    setActiveCategory(searchParams.get('category') || '');
+  }, [osId, searchParams]);
 
   const osConfig = getOSConfig();
   const currentOSData = useMemo(() => {
@@ -66,9 +71,8 @@ export default function GuidesLibrary() {
               type="button"
               className={`os-pill-btn ${os.id === osId ? 'active' : ''}`}
               onClick={() => {
-                navigate(`/guides/${os.id}`);
                 setActiveCategory('');
-                setSearchParams({});
+                navigate(`/guides/${os.id}`);
               }}
             >
               <span style={{ display: 'inline-flex', alignItems: 'center' }}><OSIcon os={os.id} size={16} /></span>

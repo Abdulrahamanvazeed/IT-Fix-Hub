@@ -8,25 +8,81 @@ import { searchSymptoms } from '../utils/search';
 
 export default function SymptomSearch() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const osConfig = getOSConfig();
+  const validOSIds = useMemo(
+    () => new Set(osConfig.operatingSystems.map(o => o.id)),
+    [osConfig]
+  );
+
+  const paramOS = searchParams.get('os');
+  const initialOS = paramOS && validOSIds.has(paramOS) ? paramOS : 'all';
   const initialQ = searchParams.get('q') || '';
-  const initialOS = searchParams.get('os') || 'all';
+
   const [query, setQuery] = useState(initialQ);
   const [selectedOS, setSelectedOS] = useState(initialOS);
   const [expandedSymptom, setExpandedSymptom] = useState(null);
 
-  const osConfig = getOSConfig();
+  const allCrossOSSymptoms = useMemo(() => getAllSymptomsAcrossOS(), []);
 
+  // Keep state synced when URL query parameters change externally
   useEffect(() => {
     const q = searchParams.get('q');
-    if (q) setQuery(q);
-  }, [searchParams]);
+    if (q !== null) setQuery(q);
+
+    const osParam = searchParams.get('os');
+    if (osParam && validOSIds.has(osParam)) {
+      setSelectedOS(osParam);
+    } else if (!osParam) {
+      setSelectedOS('all');
+    }
+  }, [searchParams, validOSIds]);
+
+  const handleSelectOS = (nextOS) => {
+    setSelectedOS(nextOS);
+    setExpandedSymptom(null);
+    const nextParams = new URLSearchParams(searchParams);
+    if (nextOS === 'all') {
+      nextParams.delete('os');
+    } else {
+      nextParams.set('os', nextOS);
+    }
+    setSearchParams(nextParams, { replace: true });
+  };
+
+  const handleQueryChange = (nextQ) => {
+    setQuery(nextQ);
+  };
 
   const allSymptoms = useMemo(() => {
     if (selectedOS === 'all') {
-      return getAllSymptomsAcrossOS();
+      return allCrossOSSymptoms;
     }
     return getSymptoms(selectedOS).map(s => ({ ...s, os: selectedOS }));
-  }, [selectedOS]);
+  }, [selectedOS, allCrossOSSymptoms]);
+
+  // Balanced cross-platform mix when viewing All Platforms so every OS is represented
+  const popularSymptoms = useMemo(() => {
+    if (selectedOS !== 'all') {
+      return allSymptoms.slice(0, 14);
+    }
+    const buckets = osConfig.operatingSystems.map(os =>
+      allCrossOSSymptoms.filter(s => s.os === os.id)
+    );
+    const mixed = [];
+    let round = 0;
+    while (mixed.length < 14) {
+      let added = false;
+      for (const bucket of buckets) {
+        if (round < bucket.length && mixed.length < 14) {
+          mixed.push(bucket[round]);
+          added = true;
+        }
+      }
+      if (!added) break;
+      round++;
+    }
+    return mixed;
+  }, [selectedOS, allSymptoms, allCrossOSSymptoms, osConfig]);
 
   const results = useMemo(() => {
     return searchSymptoms(allSymptoms, query);
@@ -43,9 +99,10 @@ export default function SymptomSearch() {
     return groups;
   }, [results]);
 
-  const toggleSymptom = (id) => {
-    setExpandedSymptom(expandedSymptom === id ? null : id);
-  };
+  const selectedOSName =
+    selectedOS === 'all'
+      ? 'All Platforms'
+      : osConfig.operatingSystems.find(o => o.id === selectedOS)?.name || selectedOS;
 
   return (
     <div className="symptom-search container">
@@ -57,45 +114,65 @@ export default function SymptomSearch() {
         </p>
 
         {/* Operating System Filter */}
-        <div className="os-switcher-row" style={{ marginTop: '1.25rem', justifyContent: 'center' }}>
+        <div
+          className="os-switcher-row"
+          role="group"
+          aria-label="Filter symptoms by operating system"
+          style={{ marginTop: '1.25rem', justifyContent: 'center' }}
+        >
           <button
             type="button"
+            aria-pressed={selectedOS === 'all'}
             className={`os-pill-btn ${selectedOS === 'all' ? 'active' : ''}`}
-            onClick={() => setSelectedOS('all')}
+            onClick={() => handleSelectOS('all')}
           >
-            <span>🌐</span>
-            <span>All Platforms ({getAllSymptomsAcrossOS().length})</span>
+            <span aria-hidden="true">🌐</span>
+            <span>All Platforms ({allCrossOSSymptoms.length})</span>
           </button>
-          {osConfig.operatingSystems.map(os => (
-            <button
-              key={os.id}
-              type="button"
-              className={`os-pill-btn ${selectedOS === os.id ? 'active' : ''}`}
-              onClick={() => setSelectedOS(os.id)}
-            >
-              <span style={{ display: 'inline-flex', alignItems: 'center' }}><OSIcon os={os.id} size={16} /></span>
-              <span>{os.name}</span>
-            </button>
-          ))}
+          {osConfig.operatingSystems.map(os => {
+            const count = allCrossOSSymptoms.filter(s => s.os === os.id).length;
+            return (
+              <button
+                key={os.id}
+                type="button"
+                aria-pressed={selectedOS === os.id}
+                className={`os-pill-btn ${selectedOS === os.id ? 'active' : ''}`}
+                onClick={() => handleSelectOS(os.id)}
+              >
+                <span style={{ display: 'inline-flex', alignItems: 'center' }}>
+                  <OSIcon os={os.id} size={16} />
+                </span>
+                <span>{os.name} ({count})</span>
+              </button>
+            );
+          })}
         </div>
+
+        <p className="symptom-active-filter-hint" aria-live="polite">
+          Showing <strong>{results.length}</strong> symptom{results.length !== 1 ? 's' : ''} for <strong>{selectedOSName}</strong>
+          {query ? ` matching "${query}"` : ''}
+        </p>
       </header>
 
       <div className="symptom-search-area">
         <SearchBar
-          placeholder="e.g. 'wifi dropping', 'battery drain', 'black screen', 'grub rescue', or 'slow'"
-          onChange={setQuery}
+          placeholder={`Search ${selectedOSName} symptoms... e.g. 'wifi', 'battery', 'black screen', or 'slow'`}
+          onChange={handleQueryChange}
           value={query}
         />
       </div>
 
       {/* Popular Symptoms Quick Pills */}
-      {!query && (
+      {!query && popularSymptoms.length > 0 && (
         <section className="popular-symptoms" aria-labelledby="popular-heading">
-          <h2 id="popular-heading">Popular Problem Symptoms</h2>
+          <h2 id="popular-heading">
+            Popular {selectedOS === 'all' ? 'Problem' : selectedOSName} Symptoms
+          </h2>
           <div className="symptom-pills">
-            {allSymptoms.slice(0, 14).map((s, idx) => (
+            {popularSymptoms.map((s, idx) => (
               <button
-                key={`${s.id}-${idx}`}
+                key={`${s.os || selectedOS}-${s.id}-${idx}`}
+                type="button"
                 className="symptom-pill pill-3d-hover"
                 onClick={() => setQuery(s.text)}
               >
@@ -110,12 +187,13 @@ export default function SymptomSearch() {
       <section className="symptom-results" aria-live="polite">
         {query && (
           <p className="results-count">
-            Found {results.length} matching problem{results.length !== 1 ? 's' : ''} {selectedOS !== 'all' ? `in ${selectedOS}` : 'across all platforms'}
+            Found {results.length} matching problem{results.length !== 1 ? 's' : ''}{' '}
+            {selectedOS !== 'all' ? `in ${selectedOSName}` : 'across all platforms'}
           </p>
         )}
 
         {Object.entries(grouped).map(([category, symptoms]) => (
-          <div key={category} className="symptom-category-group">
+          <div key={`${selectedOS}-${category}`} className="symptom-category-group">
             <h3 className="symptom-category-title">{category}</h3>
             <div className="symptom-results-list">
               {symptoms.map((symptom, idx) => {
@@ -125,6 +203,7 @@ export default function SymptomSearch() {
                 return (
                   <div key={uniqueKey} className="symptom-result-item">
                     <button
+                      type="button"
                       className={`symptom-result-header ${isExpanded ? 'expanded' : ''}`}
                       onClick={() => setExpandedSymptom(isExpanded ? null : uniqueKey)}
                       aria-expanded={isExpanded}
@@ -161,13 +240,20 @@ export default function SymptomSearch() {
         {query && results.length === 0 && (
           <div className="symptom-empty">
             <div className="symptom-empty-icon">🤔</div>
-            <h2>No matching problems found</h2>
-            <p>Try describing your problem with simpler keywords, or browse all guides for your operating system.</p>
+            <h2>No matching problems found in {selectedOSName}</h2>
+            <p>Try simpler keywords, clear your search to see all {allSymptoms.length} {selectedOSName} symptoms, or switch to All Platforms.</p>
             <div className="symptom-empty-actions">
-              <button className="btn btn-outline" onClick={() => setQuery('')}>Clear Search</button>
-              <Link to="/guides/windows" className="btn btn-primary">Browse Windows Guides</Link>
-              <Link to="/guides/macos" className="btn btn-secondary">Browse macOS</Link>
-              <Link to="/guides/linux" className="btn btn-outline">Browse Linux</Link>
+              <button type="button" className="btn btn-outline" onClick={() => setQuery('')}>
+                Clear Search
+              </button>
+              {selectedOS !== 'all' && (
+                <button type="button" className="btn btn-secondary" onClick={() => handleSelectOS('all')}>
+                  Search All Platforms
+                </button>
+              )}
+              <Link to={`/guides/${selectedOS === 'all' ? 'windows' : selectedOS}`} className="btn btn-primary">
+                Browse {selectedOS === 'all' ? 'Windows' : selectedOSName} Guides
+              </Link>
             </div>
           </div>
         )}

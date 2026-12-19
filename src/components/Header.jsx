@@ -235,7 +235,11 @@ export default function Header() {
           <a
             href="mailto:abdulrahaman.vazeed@gmail.com"
             className="mobile-linkedin-link"
-            style={{ background: '#f0fdfa', borderColor: '#ccfbf1', color: '#0f766e' }}
+            style={{
+              background: theme === 'neon' ? 'rgba(0, 245, 212, 0.12)' : '#f0fdfa',
+              borderColor: theme === 'neon' ? 'rgba(0, 245, 212, 0.35)' : '#ccfbf1',
+              color: theme === 'neon' ? '#22d3ee' : '#0f766e'
+            }}
           >
             ✉️ Email: abdulrahaman.vazeed@gmail.com
           </a>
